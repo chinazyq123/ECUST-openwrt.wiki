@@ -14,6 +14,15 @@ wget -O install.sh https://raw.githubusercontent.com/chinazyq123/ECUST-openwrt/m
 ```
 wget -O install.sh https://raw.githubusercontent.com/chinazyq123/ECUST-openwrt/main/install_onlyschool.sh && chmod +x install.sh && ./install.sh
 ```
+报错可以试试国内源（[Gitee](https://gitee.com/chinazyq/ECUST-openwrt/)）  
+1.教育网cernet、校内地址走校园网，其它走宽带
+```
+wget -O install.sh https://gitee.com/chinazyq/ECUST-openwrt/raw/master/install.sh && chmod +x install.sh && ./install.sh
+```
+2.仅校内地址走校园网，其它走宽带
+```
+wget -O install.sh https://gitee.com/chinazyq/ECUST-openwrt/raw/master/install_onlyschool.sh && chmod +x install.sh && ./install.sh
+```
 ## 说明
 IP文件夹IP段具有时效性，不保证也不可能长期有效  
 第一种情况，部分CDN解析出的教育网地址也会走校园网而遭到限速，可以通过避免使用ipv6解析服务器或者使用学校解析服务器解决（一般不需要进行任何操作）  
