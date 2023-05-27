@@ -6,23 +6,26 @@
 
 # 怎么实现
 首先在你的路由器上安装OpenWrt（怎么安装自行搜索[Xiaomi Mi Router 3 Pro安装包](https://supes.top/?target=ramips%2Fmt7621&id=xiaomi_mi-router-3-pro)），然后运行一键脚本
+# 一键安装
 1.教育网cernet、校内地址走校园网，其它走宽带
 ```
-wget -O install.sh https://raw.githubusercontent.com/chinazyq123/ECUST-openwrt/main/install.sh && chmod +x install.sh && ./install.sh
+#使用curl安装
+export url='https://raw.githubusercontent.com/chinazyq123/ECUST-openwrt/main' && sh -c "$(curl -kfsSl $url/install.sh)" && source /etc/profile &> /dev/null
+```
+```
+#使用wget安装
+export url='https://raw.githubusercontent.com/chinazyq123/ECUST-openwrt/main' && wget -q --no-check-certificate -O /tmp/install.sh $url/install.sh  && sh /tmp/install.sh && source /etc/profile &> /dev/null
 ```
 2.仅校内地址走校园网，其它走宽带
 ```
-wget -O install.sh https://raw.githubusercontent.com/chinazyq123/ECUST-openwrt/main/install_onlyschool.sh && chmod +x install.sh && ./install.sh
+#使用curl安装
+export url='https://raw.githubusercontent.com/chinazyq123/ECUST-openwrt/main' && sh -c "$(curl -kfsSl $url/install_onlyschool.sh)" && source /etc/profile &> /dev/null
+```
+```
+#使用wget安装
+export url='https://raw.githubusercontent.com/chinazyq123/ECUST-openwrt/main' && wget -q --no-check-certificate -O /tmp/install_onlyschool.sh $url/install_onlyschool.sh  && sh /tmp/install_onlyschool.sh && source /etc/profile &> /dev/null
 ```
 报错可以试试国内源（[Gitee](https://gitee.com/chinazyq/ECUST-openwrt/)）  
-1.教育网cernet、校内地址走校园网，其它走宽带
-```
-wget -O install.sh https://gitee.com/chinazyq/ECUST-openwrt/raw/master/install.sh && chmod +x install.sh && ./install.sh
-```
-2.仅校内地址走校园网，其它走宽带
-```
-wget -O install.sh https://gitee.com/chinazyq/ECUST-openwrt/raw/master/install_onlyschool.sh && chmod +x install.sh && ./install.sh
-```
 ## 说明
 IP文件夹IP段具有时效性，不保证也不可能长期有效  
 第一种情况，部分CDN解析出的教育网地址也会走校园网而遭到限速，可以通过避免使用ipv6解析服务器或者使用学校解析服务器解决（一般不需要进行任何操作）  
