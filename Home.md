@@ -1,4 +1,3 @@
-# Welcome to the ECUST-OpenWrt wiki!
 # 讲讲为什么做这个（我的想法）：
 1.不想在选课/其它访问校内网站场景切换网络  
 2.内网传输的便利  
